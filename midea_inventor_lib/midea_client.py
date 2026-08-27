@@ -68,7 +68,11 @@ class MideaClient:
     #Receive loginId by calling '/v1/user/login/id/get' API endpoint
     response = self.__api_request("/v1/user/login/id/get", {"loginAccount": self.email})
 
-    if "result" in response:
+    if response is None:
+      logging.error("MideaClient::login: /v1/user/login/id/get ERROR - empty API response")
+      return -1
+
+    if "result" in response and response["result"] is not None:
       result = response["result"]
       logging.debug("MideaClient::login: /v1/user/login/id/get result=%s", json.dumps(result))
     else:
@@ -96,7 +100,11 @@ class MideaClient:
       "password": encrypted_password}
     )
 
-    if "result" in response:
+    if response is None:
+      logging.error("MideaClient::login: /v1/user/login ERROR - empty API response")
+      return -1
+
+    if "result" in response and response["result"] is not None:
       self.current = response["result"]
       logging.debug("MideaClient::login: /v1/user/login result=%s", json.dumps(self.current))
     else:
@@ -125,7 +133,11 @@ class MideaClient:
     #Receive homegroupId by calling '/v1/homegroup/list/get' API endpoint
     response = self.__api_request("/v1/homegroup/list/get")
 
-    if "result" in response:
+    if response is None:
+      logging.error("MideaClient::listAppliances: /v1/homegroup/list/get ERROR - empty API response")
+      return -1
+
+    if "result" in response and response["result"] is not None:
       result = response["result"]
       logging.debug("MideaClient::listAppliances: /v1/homegroup/list/get result=%s", json.dumps(result))
     else:
@@ -152,7 +164,11 @@ class MideaClient:
         {"homegroupId": self.default_home["id"]}
       )
 
-    if "result" in response:
+    if response is None:
+      logging.error("MideaClient::listAppliances: /v1/appliance/list/get ERROR - empty API response")
+      return -1
+
+    if "result" in response and response["result"] is not None:
       result = response["result"]
       logging.debug("MideaClient::listAppliances: /v1/appliance/list/get result=%s", json.dumps(result))
     else:
@@ -580,6 +596,10 @@ class MideaClient:
           "applianceId": appliance_id })
 
 
+    if response is None:
+      logging.error("MideaClient::appliance_transparent_send: /v1/appliance/transparent/send ERROR - empty API response")
+      return None
+
     errorCodeStr = ""
     if "errorCode" in response:
       errorCodeStr = response["errorCode"]
@@ -602,7 +622,11 @@ class MideaClient:
               "applianceId": appliance_id })
 
 
-    if "result" in response:
+        if response is None:
+          logging.error("MideaClient::appliance_transparent_send: /v1/appliance/transparent/send ERROR - empty API response")
+          return None
+
+    if "result" in response and response["result"] is not None:
       result = response["result"]
       logging.debug("MideaClient::appliance_transparent_send: result=%s", json.dumps(result))
       if not "reply" in result:
